@@ -1,18 +1,40 @@
+# Xcode, SwiftPM and local builds
 .build/
 .build-*/
 .swiftpm/
 build/
-*.xcodeproj/xcuserdata/
-.DS_Store
-*.app
+DerivedData/
 xcuserdata/
-.claude/settings.local.json
-.env*
-*.p12
-*.mobileprovision
-*.pem
+*.xcuserstate
+*.xcresult/
+*.dSYM/
+*.app/
+*.dmg
+*.pkg
+*.log
+.DS_Store
 
-# Internal notes (competitor research, assistant guidance) — kept locally, never published
+# Local configuration, signing material and notarization reports
+.env*
+*.local.xcconfig
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.csr
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+private_keys/
+credentials.json
+secrets.json
+notarytool-*.json
+
+# Local notes, assistant settings and Git backups
 notes/
 .claude/
-*.p8
+.codex/
+*.bundle

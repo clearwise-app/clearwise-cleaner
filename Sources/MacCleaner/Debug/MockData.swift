@@ -67,7 +67,7 @@ enum MockData {
             JunkCategory(id: "ios-backups", title: "Резервные копии iPhone и iPad",
                          detail: "Локальные копии устройств. Удаляйте, только если есть копия в iCloud или она устарела.",
                          symbol: "iphone", risk: .caution,
-                         items: items([("Library/Application Support/MobileSync/Backup/00008110-001A2C3E0E78801E", 12_400 * MB)])),
+                         items: items([("Library/Application Support/MobileSync/Backup/DEMO-BACKUP", 12_400 * MB)])),
             JunkCategory(id: "docker", title: "Docker",
                          detail: "Кэш сборки, образы и остановленные контейнеры. Их удаляет сам Docker — сразу, без Корзины; образы скачаются заново при следующем запуске. Тома с данными не трогаются.",
                          symbol: "shippingbox.circle.fill", risk: .review,

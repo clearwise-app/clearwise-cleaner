@@ -113,13 +113,8 @@ cat > "$ENTITLEMENTS" <<ENT
 </dict>
 </plist>
 ENT
-# Default: the first "Apple Development" certificate in the keychain, else ad-hoc. A real certificate keeps the
-# Full Disk Access grant across rebuilds (macOS ties it to the signature; an ad-hoc one changes with every build).
-# Signed by the certificate's SHA-1, so two certificates with the same name are not ambiguous.
-DEV_CERT="$(security find-identity -v -p codesigning 2>/dev/null | grep '"Apple Development: ' | head -1 || true)"
-DEFAULT_IDENTITY="$(echo "$DEV_CERT" | awk '{print $2}')"
-IDENTITY="${SIGN_IDENTITY:-${DEFAULT_IDENTITY:--}}"
-echo "    identity: ${SIGN_IDENTITY:-${DEV_CERT:-ad-hoc}}"
+# Never select a personal certificate implicitly or print its subject to the build log.
+IDENTITY="${SIGN_IDENTITY:--}"
 # A secure timestamp is only needed (and only fetched) for Developer ID builds that go to notarization.
 TIMESTAMP=$([[ "$IDENTITY" == "Developer ID"* ]] && echo "--timestamp" || echo "--timestamp=none")
 # The nested server first: the bundle's seal then covers a signed binary.
@@ -127,4 +122,4 @@ codesign --force --options runtime $TIMESTAMP -s "$IDENTITY" "$APP/Contents/MacO
 codesign --force --options runtime $TIMESTAMP --entitlements "$ENTITLEMENTS" -s "$IDENTITY" "$APP"
 codesign --verify --strict "$APP"
 
-echo "==> Done: $ROOT/$APP"
+echo "==> Done: $APP"

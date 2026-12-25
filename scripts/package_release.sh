@@ -36,11 +36,11 @@ fi
 if [[ $MODE == developer-id ]]; then
     # Fail before a five-minute universal build, not after it.
     if ! security find-identity -v -p codesigning | grep -q -F "$SIGN_IDENTITY"; then
-        echo "error: no valid signing identity \"$SIGN_IDENTITY\" in the keychain (security find-identity -v -p codesigning)" >&2
+        echo "error: requested signing identity not found in the keychain (security find-identity -v -p codesigning)" >&2
         exit 1
     fi
     if [[ "${NOTARIZE:-1}" == 1 ]] && ! xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1; then
-        echo "error: notarytool cannot sign in with the keychain profile \"$NOTARY_PROFILE\" (docs/SIGNING.md, step 3)" >&2
+        echo "error: notarytool cannot sign in with the configured profile (docs/SIGNING.md, step 2)" >&2
         exit 1
     fi
 fi
@@ -62,7 +62,7 @@ if [[ $MODE == ad-hoc && -n "$AUTHORITY" ]]; then
     exit 1
 fi
 if [[ $MODE == developer-id && "$AUTHORITY" != "Developer ID Application: "* ]]; then
-    echo "error: the app is signed by \"$AUTHORITY\", not a Developer ID Application certificate" >&2
+    echo "error: the app needs a Developer ID Application signature" >&2
     exit 1
 fi
 
@@ -110,24 +110,25 @@ if [[ $MODE == developer-id ]]; then
         SUBMIT_LOG="build/notarytool-$VERSION.json"
         # The verdict is read from the JSON below, so a non-zero exit (rejected upload) still reaches Apple's log.
         xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait --output-format json >"$SUBMIT_LOG" || true
-        cat "$SUBMIT_LOG"; echo
         if ! grep -q '"status" *: *"Accepted"' "$SUBMIT_LOG"; then
             ID="$(sed -n 's/.*"id" *: *"\([^"]*\)".*/\1/p' "$SUBMIT_LOG" | head -1)"
-            echo "error: notarization was not accepted; Apple's report:" >&2
-            [[ -n "$ID" ]] && xcrun notarytool log "$ID" --keychain-profile "$NOTARY_PROFILE" >&2
+            echo "error: notarization failed. See $SUBMIT_LOG and any local rejection report." >&2
+            if [[ -n "$ID" ]]; then
+                xcrun notarytool log "$ID" --keychain-profile "$NOTARY_PROFILE" >"build/notarytool-$VERSION-rejection.json" || true
+            fi
             exit 1
         fi
         echo "==> Stapling the ticket"
         xcrun stapler staple "$DMG"
         xcrun stapler validate "$DMG"
         # What a downloaded copy will meet: Gatekeeper's verdict on the image and, inside it, on the app.
-        spctl --assess --type open --context context:primary-signature -vv "$DMG"
+        spctl --assess --type open --context context:primary-signature "$DMG"
         MNT="$(mktemp -d)"
         hdiutil attach -nobrowse -readonly -mountpoint "$MNT" "$DMG" >/dev/null
-        spctl --assess --type execute -vv "$MNT/$APP_NAME.app" || { hdiutil detach "$MNT" >/dev/null; exit 1; }
+        spctl --assess --type execute "$MNT/$APP_NAME.app" || { hdiutil detach "$MNT" >/dev/null; exit 1; }
         hdiutil detach "$MNT" >/dev/null
     fi
 fi
 
 (cd build && shasum -a 256 "$(basename "$DMG")") | tee "$DMG.sha256"
-echo "==> Done: $ROOT/$DMG"
+echo "==> Done: $DMG"

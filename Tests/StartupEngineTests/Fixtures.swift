@@ -50,7 +50,7 @@ enum Samples {
     static func btm(home: String) -> String {
         """
         ========================
-         Records for UID -2 : FFFFEEEE-DDDD-CCCC-BBBB-AAAAFFFFFFFE
+         Records for UID -2 : 00000000-0000-4000-8000-000000000001
         ========================
 
          ServiceManagement migrated: true
@@ -60,7 +60,7 @@ enum Samples {
 
 
         ========================
-         Records for UID 501 : 24B434E3-9AA4-4A2D-BEE5-B0342329698C
+         Records for UID 501 : 00000000-0000-4000-8000-000000000002
         ========================
 
          ServiceManagement migrated: true
@@ -69,7 +69,7 @@ enum Samples {
          Items:
 
          #1:
-                         UUID: 9F6A4325-2A4D-4CA7-AD43-462AE0543CC1
+                         UUID: 00000000-0000-4000-8000-000000000003
                          Name: (null)
                Developer Name: (null)
                          Type: developer (0x20)
@@ -80,7 +80,7 @@ enum Samples {
                    Generation: 1
 
          #2:
-                         UUID: EB55BD5E-7319-45FF-8DDA-74C12A26E9C4
+                         UUID: 00000000-0000-4000-8000-000000000004
                          Name: Example Sync
                Developer Name: Example Inc.
               Team Identifier: ABCDE12345
@@ -93,7 +93,7 @@ enum Samples {
             Bundle Identifier: com.example.sync
 
          #3:
-                         UUID: AEDBD8EE-B9E8-4052-94AC-5F1A705B837F
+                         UUID: 00000000-0000-4000-8000-000000000005
                          Name: SyncAgent
                Developer Name: Example Inc.
               Team Identifier: ABCDE12345
@@ -108,7 +108,7 @@ enum Samples {
             Parent Identifier: 2.com.example.sync
 
          #4:
-                         UUID: 06BAA413-2559-46AC-9430-B5FB8DF5F66C
+                         UUID: 00000000-0000-4000-8000-000000000006
                          Name: Example Sync Helper
                Developer Name: Example Inc.
               Team Identifier: ABCDE12345
@@ -122,7 +122,7 @@ enum Samples {
             Parent Identifier: 2.com.example.sync
 
          #5:
-                         UUID: 9AF3545E-532D-48CB-B402-2511EF7BAD07
+                         UUID: 00000000-0000-4000-8000-000000000007
                          Name: Notes Widget
                Developer Name: (null)
                          Type: login item (0x4)
@@ -135,7 +135,7 @@ enum Samples {
             Parent Identifier: 2.com.example.notes
 
          #6:
-                         UUID: BFBCDBF3-A7A4-40D8-B53D-3F864DCD1364
+                         UUID: 00000000-0000-4000-8000-000000000008
                          Name: Example Notes
                Developer Name: (null)
                          Type: app (0x2)
@@ -147,7 +147,7 @@ enum Samples {
             Bundle Identifier: com.example.notes
 
          #7:
-                         UUID: 7CD040A9-D70D-4F47-9848-F7761242AF6F
+                         UUID: 00000000-0000-4000-8000-000000000009
                          Name: Preview.appex
                Developer Name: (null)
                          Type: quicklook (0x800)
@@ -159,7 +159,7 @@ enum Samples {
             Parent Identifier: 2.com.example.notes
 
          #8:
-                         UUID: 337410AC-E3C9-470F-94DA-18CB44C6B20D
+                         UUID: 00000000-0000-4000-8000-000000000010
                          Name: Mail Helper
                Developer Name: (null)
                          Type: login item (0x4)
@@ -171,13 +171,13 @@ enum Samples {
             Bundle Identifier: com.apple.mail.helper
 
         ========================
-         Records for UID 502 : 11111111-2222-3333-4444-555555555555
+         Records for UID 502 : 00000000-0000-4000-8000-000000000011
         ========================
 
          Items:
 
          #1:
-                         UUID: 00000000-0000-0000-0000-000000000001
+                         UUID: 00000000-0000-4000-8000-000000000012
                          Name: Someone Else
                          Type: login item (0x4)
                   Disposition: [enabled, allowed, notified] (0xb)
